@@ -10,7 +10,7 @@ app.use(express.json());
 const db = Database.getInstance().getConnection();
 
 
-// GET USERS
+// GET ALL USERS
 app.get("/api/users", async (req, res) => {
 
   try {
@@ -30,6 +30,7 @@ app.get("/api/users", async (req, res) => {
   }
 });
 
+
 // GET USER BY ID
 app.get("/api/users/:id", async (req, res) => {
 
@@ -42,7 +43,6 @@ app.get("/api/users/:id", async (req, res) => {
       [id]
     );
 
-    // check user exists
     if (rows.length === 0) {
       return res.status(404).json({
         message: "User not found",
@@ -59,6 +59,7 @@ app.get("/api/users/:id", async (req, res) => {
 
   }
 });
+
 
 // CREATE USER
 app.post("/api/users", async (req, res) => {
@@ -84,6 +85,7 @@ app.post("/api/users", async (req, res) => {
 
   }
 });
+
 
 
 // SERVER
